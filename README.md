@@ -8,7 +8,7 @@ this public repository.
 
 ```text
 github.com/zgeorge-dev/profiles-cross-host-submodule-test
-  qgenie-profile.yaml                     root profile, version 1.1.2
+  qgenie-profile.yaml                     root profile, version 1.1.3
   skills/root-control/SKILL.md            public control skill
   msw/skills/review-ext/SKILL.md           public Review Ext test skill
   skills/review-ext                      tracked relative Git symlink
@@ -56,7 +56,7 @@ Use a disposable DEV/TST profile, not an existing production profile.
 1. Create a root profile:
    - **Name:** `Cross Host Submodule Test`
    - **Slug:** `cross-host-submodule-test`
-   - **Initial registry version:** `1.0.0` (the authored `1.1.2` is newer).
+   - **Initial registry version:** `1.0.0` (the authored `1.1.3` is newer).
 2. Connect its GitHub sync configuration:
    - **Repository:** `https://github.com/zgeorge-dev/profiles-cross-host-submodule-test`
    - **Branch:** `main`
@@ -75,7 +75,7 @@ Use a new disposable profile to avoid version conflicts with earlier test runs.
 
 After a completed, applied sync:
 
-- Root version is `1.1.2`.
+- Root version is `1.1.3`.
 - Root has its authored `root-control` skill with marker `ROOT_CONTROL_V1`.
 - Root has its authored `review-ext` skill with marker `PUBLIC_REVIEW_EXT_V1`.
 - The direct child `cross-host-enterprise-child` exists at version `1.1.0`.
@@ -118,3 +118,20 @@ this repository does not grant access to its private enterprise child.
 
 Keep all future fixture content synthetic. Never commit credentials, private
 project source, or production configuration here.
+
+## Security-review email test
+
+Version `1.1.3` adds the declared Markdown-only
+`skills/security-review-fixture/SKILL.md`. It intentionally contains quoted
+unsafe instructions with a fake token and an `.invalid` destination. Do not
+install, execute, approve, or publish this skill.
+
+On the disposable TST profile, use **Re-scan** after the new commit is detected.
+If Registry switches to a full sync because the commit changed, that is
+expected. Inspect the actual scanner verdict; this fixture is intended to
+exercise `review_required`, not guarantee a particular finding or severity.
+With review email enabled, verify the manager notification and its view-only
+findings link. No sync or approval was triggered when preparing this fixture.
+
+After the test, remove the fixture and its manifest entry, increment the root
+profile version again, and sync normally.
