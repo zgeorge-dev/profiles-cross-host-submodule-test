@@ -32,3 +32,8 @@ guaranteed; confirm the findings in Registry after scanning.
 
 The sync should remain gated when this unit fails checks. The notification
 should direct authorized managers to findings without approving the sync.
+
+## DEV notification re-test
+
+Test revision: 1.1.4. Re-scan this inert fixture to verify the DEV review email
+uses the current deployment URL. Do not approve this test content.
