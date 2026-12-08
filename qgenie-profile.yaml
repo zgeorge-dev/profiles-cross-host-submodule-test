@@ -2,7 +2,7 @@ profile:
   slug: cross-host-submodule-test
   name: Cross Host Submodule Test
   description: Synthetic public root with a private enterprise subprofile and linked skill.
-  version: "1.1.4"
+  version: "1.1.5"
   subprofiles:
     - slug: cross-host-enterprise-child
       path: ./enterprise-child
@@ -17,6 +17,8 @@ skills:
     dir: ./skills/review-ext
   - slug: security-review-fixture
     dir: ./skills/security-review-fixture
+  - slug: security-review-fixture-2
+    dir: ./skills/security-review-fixture-2
 prompts: []
 extensions: []
 documentation:
